@@ -1,5 +1,5 @@
-package com.smartpark.app.repository;
 
+package com.smartpark.app.repository;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -12,18 +12,19 @@ import org.springframework.data.repository.query.Param;
 import com.smartpark.app.entity.Booking;
 import com.smartpark.app.entity.BookingStatus;
 
-public interface BookingRepository extends JpaRepository<Booking, Long> {
+public interface BookingRepository
+        extends JpaRepository<Booking, Long> {
 
     Optional<Booking> findByBookingReference(String bookingReference);
 
-    List<Booking> findByUserId(Long userId);
+    List<Booking> findByUser_Id(Long userId);
 
-    List<Booking> findByUserIdAndBookingStatus(
-            Long userId,
-            BookingStatus bookingStatus
+    List<Booking> findByUser_IdAndBookingStatus(
+        Long userId,
+        BookingStatus bookingStatus
     );
 
-    List<Booking> findByParkingSlotId(Long parkingSlotId);
+    List<Booking> findByParkingSlot_Id(Long parkingSlotId);
 
     @Query("""
         SELECT COUNT(b) > 0
@@ -34,9 +35,9 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
         AND b.endTime > :startTime
     """)
     boolean existsOverlappingBooking(
-            @Param("slotId") Long slotId,
-            @Param("startTime") LocalDateTime startTime,
-            @Param("endTime") LocalDateTime endTime,
-            @Param("statuses") List<BookingStatus> statuses
+        @Param("slotId") Long slotId,
+        @Param("startTime") LocalDateTime startTime,
+        @Param("endTime") LocalDateTime endTime,
+        @Param("statuses") List<BookingStatus> statuses
     );
 }

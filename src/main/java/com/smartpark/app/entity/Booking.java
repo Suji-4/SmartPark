@@ -1,10 +1,10 @@
+
 package com.smartpark.app.entity;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.*;
-
 import lombok.Data;
 
 @Entity
@@ -50,7 +50,6 @@ public class Booking {
 
     @PrePersist
     public void onCreate() {
-
         createdAt = LocalDateTime.now();
         updatedAt = LocalDateTime.now();
 
@@ -61,7 +60,6 @@ public class Booking {
 
     @PreUpdate
     public void onUpdate() {
-
         updatedAt = LocalDateTime.now();
     }
 }
