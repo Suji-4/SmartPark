@@ -1,37 +1,54 @@
+
 package com.smartpark.app.controller;
 
-import org.springframework.web.bind.annotation.*;
+import com.smartpark.app.dto.ChangePasswordRequest;
+import com.smartpark.app.dto.UpdateProfileRequest;
+import com.smartpark.app.dto.UserProfileResponse;
+import com.smartpark.app.service.UserService;
 
-import com.smartpark.app.entity.User;
-import com.smartpark.app.repository.UserRepository;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
 
-    private final UserRepository userRepository;
+    private final UserService userService;
 
-    public UserController(UserRepository userRepository) {
-        this.userRepository = userRepository;
+    public UserController(UserService userService) {
+        this.userService = userService;
     }
 
-    // Create user
-    @PostMapping
-    public User createUser(@RequestBody User user) {
-        return userRepository.save(user);
+    @GetMapping("/profile")
+    public ResponseEntity<UserProfileResponse> getProfile(
+            Authentication authentication) {
+
+        return ResponseEntity.ok(
+                userService.getProfile(authentication.getName())
+        );
     }
 
-    // Get all users
-    @GetMapping
-    public java.util.List<User> getAllUsers() {
-        return userRepository.findAll();
+    @PutMapping("/profile")
+    public ResponseEntity<?> updateProfile(
+            Authentication authentication,
+            @Valid @RequestBody UpdateProfileRequest request) {
+
+        return ResponseEntity.ok(
+                userService.updateProfile(
+                        authentication.getName(), request)
+        );
     }
 
-    // Get user by ID
-    @GetMapping("/{id}")
-    public User getUserById(@PathVariable Long id) {
-        return userRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+    @PutMapping("/change-password")
+    public ResponseEntity<?> changePassword(
+            Authentication authentication,
+            @Valid @RequestBody ChangePasswordRequest request) {
+
+        return ResponseEntity.ok(
+                userService.changePassword(
+                        authentication.getName(), request)
+        );
     }
 }
-

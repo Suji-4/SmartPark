@@ -1,58 +1,76 @@
 
 package com.smartpark.app.controller;
 
-import java.util.List;
+import com.smartpark.app.dto.VehicleRequest;
+import com.smartpark.app.dto.VehicleResponse;
+import com.smartpark.app.service.VehicleService;
 
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
-import com.smartpark.app.entity.User;
-import com.smartpark.app.entity.Vehicle;
-import com.smartpark.app.repository.UserRepository;
-import com.smartpark.app.repository.VehicleRepository;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/vehicles")
 public class VehicleController {
 
-    private final VehicleRepository vehicleRepository;
-    private final UserRepository userRepository;
+    private final VehicleService vehicleService;
 
-    public VehicleController(
-            VehicleRepository vehicleRepository,
-            UserRepository userRepository) {
-        this.vehicleRepository = vehicleRepository;
-        this.userRepository = userRepository;
+    public VehicleController(VehicleService vehicleService) {
+        this.vehicleService = vehicleService;
     }
 
-    // Add vehicle
     @PostMapping
-    public Vehicle addVehicle(@RequestBody Vehicle vehicle) {
+    public ResponseEntity<VehicleResponse> addVehicle(
+            Authentication authentication,
+            @Valid @RequestBody VehicleRequest request) {
 
-        if (vehicle.getUser() == null ||
-                vehicle.getUser().getId() == null) {
-            throw new RuntimeException("User ID is required");
-        }
-
-        Long userId = vehicle.getUser().getId();
-
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("User not found"));
-
-        vehicle.setUser(user);
-
-        return vehicleRepository.save(vehicle);
+        return ResponseEntity.ok(
+                vehicleService.addVehicle(
+                        authentication.getName(), request)
+        );
     }
 
-    // Get all vehicles
     @GetMapping
-    public List<Vehicle> getAllVehicles() {
-        return vehicleRepository.findAll();
+    public ResponseEntity<List<VehicleResponse>> getAllVehicles(
+            Authentication authentication) {
+
+        return ResponseEntity.ok(
+                vehicleService.getAllVehicles(authentication.getName())
+        );
     }
 
-    // Get vehicle by ID
     @GetMapping("/{id}")
-    public Vehicle getVehicleById(@PathVariable Long id) {
-        return vehicleRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Vehicle not found"));
+    public ResponseEntity<VehicleResponse> getVehicle(
+            Authentication authentication,
+            @PathVariable Long id) {
+
+        return ResponseEntity.ok(
+                vehicleService.getVehicle(authentication.getName(), id)
+        );
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<VehicleResponse> updateVehicle(
+            Authentication authentication,
+            @PathVariable Long id,
+            @Valid @RequestBody VehicleRequest request) {
+
+        return ResponseEntity.ok(
+                vehicleService.updateVehicle(
+                        authentication.getName(), id, request)
+        );
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteVehicle(
+            Authentication authentication,
+            @PathVariable Long id) {
+
+        vehicleService.deleteVehicle(authentication.getName(), id);
+
+        return ResponseEntity.ok("Vehicle deleted successfully");
     }
 }

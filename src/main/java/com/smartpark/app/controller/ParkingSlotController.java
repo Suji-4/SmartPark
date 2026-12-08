@@ -2,44 +2,72 @@
 package com.smartpark.app.controller;
 
 import java.util.List;
-
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
-import com.smartpark.app.entity.ParkingSlot;
-import com.smartpark.app.repository.ParkingSlotRepository;
+import com.smartpark.app.service.ParkingSlotService;
+import com.smartpark.app.dto.ParkingSlotResponse;
+import com.smartpark.app.dto.ParkingSlotRequest;
 
 @RestController
-@RequestMapping("/api/parking-slots")
+@RequestMapping("/api/slots")
+
 public class ParkingSlotController {
 
-    private final ParkingSlotRepository parkingSlotRepository;
+	private final ParkingSlotService parkingSlotService;
 
-    public ParkingSlotController(
-            ParkingSlotRepository parkingSlotRepository) {
-        this.parkingSlotRepository = parkingSlotRepository;
-    }
-
-    // Add parking slot
+	public ParkingSlotController(ParkingSlotService parkingSlotService) {
+	    this.parkingSlotService = parkingSlotService;
+	}
+	
     @PostMapping
-    public ParkingSlot addParkingSlot(@RequestBody ParkingSlot slot) {
+    public ResponseEntity<ParkingSlotResponse> addSlot(
+            @Valid @RequestBody ParkingSlotRequest request) {
 
-        if (slot.getAvailable() == null) {
-            slot.setAvailable(true);
-        }
+        ParkingSlotResponse response =
+                parkingSlotService.addSlot(request);
 
-        return parkingSlotRepository.save(slot);
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
-    // Get all parking slots
     @GetMapping
-    public List<ParkingSlot> getAllParkingSlots() {
-        return parkingSlotRepository.findAll();
+    public ResponseEntity<List<ParkingSlotResponse>> getAllSlots() {
+
+        List<ParkingSlotResponse> slots =
+                parkingSlotService.getAllSlots();
+
+        return ResponseEntity.ok(slots);
     }
 
-    // Get parking slot by ID
     @GetMapping("/{id}")
-    public ParkingSlot getParkingSlotById(@PathVariable Long id) {
-        return parkingSlotRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Parking slot not found"));
+    public ResponseEntity<ParkingSlotResponse> getSlotById(
+            @PathVariable Long id) {
+
+        ParkingSlotResponse response =
+                parkingSlotService.getSlotById(id);
+
+        return ResponseEntity.ok(response);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ParkingSlotResponse> updateSlot(
+            @PathVariable Long id,
+            @Valid @RequestBody ParkingSlotRequest request) {
+
+        ParkingSlotResponse response =
+                parkingSlotService.updateSlot(id, request);
+
+        return ResponseEntity.ok(response);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteSlot(
+            @PathVariable Long id) {
+
+        String message = parkingSlotService.deleteSlot(id);
+
+        return ResponseEntity.ok(message);
     }
 }

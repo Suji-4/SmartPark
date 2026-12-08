@@ -8,20 +8,22 @@ import lombok.Data;
 @Data
 public class ParkingSlot {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+	 @Id
+	    @GeneratedValue(strategy = GenerationType.IDENTITY)
+	    private Long id;
 
-    @Column(nullable = false, unique = true)
-    private String slotNumber;
+	    @Column(nullable = false)
+	    private String slotNumber;
 
-    private String floor;
+	    @Column(nullable = false)
+	    private String vehicleType;
 
-    private String zone;
+	    @Column(nullable = false)
+	    private String slotStatus;
 
-    private String slotType;
-
-    private Boolean available = true;
+	    @ManyToOne(fetch = FetchType.LAZY)
+	    @JoinColumn(name = "parking_zone_id", nullable = false)
+	    private ParkingZone parkingZone;
 
 }
 
