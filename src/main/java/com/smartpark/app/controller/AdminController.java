@@ -4,8 +4,14 @@ import java.util.List;
 
 import org.springframework.web.bind.annotation.*;
 
+import com.smartpark.app.dto.AdminUserResponse;
+import com.smartpark.app.dto.AdminBookingResponse;
 import com.smartpark.app.entity.*;
 import com.smartpark.app.service.AdminService;
+import com.smartpark.app.dto.AdminPaymentResponse;
+import com.smartpark.app.dto.UserStatusRequest;
+import com.smartpark.app.dto.AdminVehicleResponse;
+import com.smartpark.app.dto.AdminSlotResponse;
 
 import lombok.RequiredArgsConstructor;
 
@@ -16,47 +22,50 @@ public class AdminController {
 
     private final AdminService adminService;
 
-    // Get all users
     @GetMapping("/users")
-    public List<User> getAllUsers() {
+    public List<AdminUserResponse> getAllUsers() {
         return adminService.getAllUsers();
     }
 
-    // Get all vehicles
     @GetMapping("/vehicles")
-    public List<Vehicle> getAllVehicles() {
+    public List<AdminVehicleResponse> getAllVehicles() {
         return adminService.getAllVehicles();
     }
 
-    // Get all parking locations
     @GetMapping("/locations")
     public List<ParkingLocation> getAllLocations() {
         return adminService.getAllLocations();
     }
 
-    // Get all parking slots
     @GetMapping("/slots")
-    public List<ParkingSlot> getAllSlots() {
+    public List<AdminSlotResponse> getAllSlots() {
         return adminService.getAllSlots();
     }
 
-    // Get all bookings
     @GetMapping("/bookings")
-    public List<Booking> getAllBookings() {
+    public List<AdminBookingResponse> getAllBookings() {
         return adminService.getAllBookings();
     }
 
-    // Get all payments
     @GetMapping("/payments")
-    public List<Payment> getAllPayments() {
+    public List<AdminPaymentResponse> getAllPayments() {
         return adminService.getAllPayments();
     }
 
-    // Search bookings
     @GetMapping("/bookings/search")
-    public List<Booking> searchBookings(
+    public List<AdminBookingResponse> searchBookings(
             @RequestParam String keyword) {
 
         return adminService.searchBookings(keyword);
+    }
+    
+    @PutMapping("/users/{id}/status")
+    public String updateUserStatus(
+            @PathVariable Long id,
+            @RequestBody UserStatusRequest request) {
+
+        adminService.updateUserStatus(id, request.getActive());
+
+        return "User status updated successfully";
     }
 }

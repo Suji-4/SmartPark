@@ -7,7 +7,7 @@ import lombok.Setter;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "parking_locations")
+@Table(name = "parking_floors")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -18,21 +18,9 @@ public class ParkingFloor {
     private Long id;
 
     @Column(nullable = false)
-    private String locationName;
+    private String floorName;
 
-    @Column(nullable = false)
-    private String locationType;
-
-    @Column(nullable = false, length = 500)
-    private String address;
-
-    private Double latitude;
-
-    private Double longitude;
-
-    @Column(length = 1000)
-    private String description;
-
-    @Column(nullable = false)
-    private Boolean active = true;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "parking_location_id", nullable = false)
+    private ParkingLocation parkingLocation;
 }

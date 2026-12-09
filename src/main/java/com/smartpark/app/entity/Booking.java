@@ -1,22 +1,30 @@
 package com.smartpark.app.entity;
 
+import jakarta.persistence.*;
+import lombok.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-import jakarta.persistence.*;
-
-import lombok.Data;
-
 @Entity
-@Table(name = "bookings")
-@Data
+@Table(
+    name = "bookings",
+    indexes = {
+        @Index(name = "idx_booking_slot_time",
+            columnList = "parking_slot_id,start_time,end_time")
+    }
+)
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Booking {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false, unique = true, length = 30)
     private String bookingReference;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -49,8 +57,7 @@ public class Booking {
     private LocalDateTime updatedAt;
 
     @PrePersist
-    public void onCreate() {
-
+    public void beforeInsert() {
         createdAt = LocalDateTime.now();
         updatedAt = LocalDateTime.now();
 
@@ -60,8 +67,7 @@ public class Booking {
     }
 
     @PreUpdate
-    public void onUpdate() {
-
+    public void beforeUpdate() {
         updatedAt = LocalDateTime.now();
     }
 }
