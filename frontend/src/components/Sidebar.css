@@ -1,0 +1,154 @@
+.sidebar {
+  width: 250px;
+  height: 100vh;
+  background: #102a43;
+  color: white;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 18px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar-brand {
+  text-align: center;
+  padding-bottom: 25px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  flex-shrink: 0;
+}
+
+.sidebar-brand h2 {
+  font-size: 27px;
+  color: #38c6c8;
+  margin: 0 0 6px;
+}
+
+.sidebar-brand span {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #cbd5e1;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 22px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 15px;
+  color: #cbd5e1;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: 0.3s;
+  flex-shrink: 0;
+}
+
+.sidebar-link span {
+  font-size: 19px;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+  background: #087e83;
+  color: white;
+}
+
+.sidebar-logout {
+  margin-top: 15px;
+  padding: 13px;
+  background: #dc4444;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+  flex-shrink: 0;
+}
+
+.sidebar-logout:hover {
+  background: #b83232;
+}
+
+/* Fix Sidebar and Dashboard Alignment */
+
+.dashboard-layout {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.dashboard-main {
+  margin-left: 250px;
+  width: calc(100% - 250px);
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 30px;
+}
+
+.summary-grid,
+.parking-info-grid,
+.analytics-grid {
+  width: 100%;
+  min-width: 0;
+}
+
+.chart-card {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.chart-container {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Sidebar Scrollbar */
+
+.sidebar-menu::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb {
+  background: #087e83;
+  border-radius: 10px;
+}
+
+.sidebar-menu::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Responsive */
+
+@media (max-height: 650px) {
+  .sidebar {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .sidebar-brand {
+    padding-bottom: 15px;
+  }
+
+  .sidebar-menu {
+    margin-top: 15px;
+    gap: 5px;
+  }
+
+  .sidebar-link {
+    padding: 9px 12px;
+  }
+}
